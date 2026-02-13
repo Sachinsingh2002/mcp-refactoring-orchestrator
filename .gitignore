@@ -1,0 +1,40 @@
+# Environment
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Workspace (keep demo_project for hackathon submission)
+workspace/*
+!workspace/demo_project/
+!workspace/demo_project/**
+output/
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Archestra
+.archestra/
+*.archestra
+
+# Git
+.git/
+*.orig
+

@@ -1,0 +1,17 @@
+# MCP server image for Archestra: Python + Refactoring Orchestrator
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install deps
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy project (no need for .env in image; use Archestra secrets if needed)
+COPY . .
+
+# So Python finds our packages
+ENV PYTHONPATH=/app
+
+# MCP server entrypoint (stdio)
+CMD ["python", "-u", "/app/mcp_server.py"]

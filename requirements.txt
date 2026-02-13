@@ -1,0 +1,36 @@
+# Core dependencies
+python-dotenv>=1.0.0
+aiohttp>=3.9.0
+# Note: asyncio is part of Python standard library, no need to install
+
+# Code analysis
+# Note: Using built-in ast module, tree-sitter optional for advanced parsing
+
+# Git operations
+GitPython>=3.1.40
+
+# LLM clients
+openai>=1.6.0
+anthropic>=0.18.0
+
+# Free LLM alternatives
+groq>=0.4.0
+together>=0.2.0
+google-generativeai>=0.3.0
+# Note: Ollama uses aiohttp (already installed)
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Utilities
+pyyaml>=6.0.0
+rich>=13.7.0
+typing-extensions>=4.9.0
+
+# Web UI
+streamlit>=1.39.0
+
+# MCP server (for Archestra)
+mcp>=1.0.0
+

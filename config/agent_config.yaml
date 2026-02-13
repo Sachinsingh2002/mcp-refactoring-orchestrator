@@ -1,0 +1,70 @@
+agents:
+  code_analyzer:
+    name: "Code Analyzer Agent"
+    description: "Analyzes codebase and identifies technical debt"
+    llm_model: "llama-3.1-8b-instant"
+    max_tokens: 2000
+    temperature: 0.3
+    
+  pattern_detector:
+    name: "Pattern Detector Agent"
+    description: "Detects duplicate code and inconsistent patterns"
+    llm_model: "llama-3.1-8b-instant"
+    max_tokens: 2000
+    temperature: 0.2
+    
+  refactoring_planner:
+    name: "Refactoring Planner Agent"
+    description: "Creates safe refactoring plans"
+    llm_model: "llama-3.1-70b-versatile"
+    max_tokens: 4000
+    temperature: 0.4
+    
+  code_transformer:
+    name: "Code Transformer Agent"
+    description: "Executes refactoring changes"
+    llm_model: "llama-3.1-70b-versatile"
+    max_tokens: 4000
+    temperature: 0.2
+    
+  test_generator:
+    name: "Test Generator Agent"
+    description: "Generates tests for refactored code"
+    llm_model: "llama-3.1-8b-instant"
+    max_tokens: 3000
+    temperature: 0.3
+    
+  safety_validator:
+    name: "Safety Validator Agent"
+    description: "Validates changes and manages rollback"
+    llm_model: "llama-3.1-8b-instant"
+    max_tokens: 2000
+    temperature: 0.1
+
+orchestration:
+  workflow:
+    - code_analyzer
+    - pattern_detector
+    - refactoring_planner
+    - code_transformer
+    - test_generator
+    - safety_validator
+  
+  parallel_agents:
+    - [code_analyzer, pattern_detector]
+  
+  approval_required:
+    - code_transformer
+    - safety_validator
+
+security:
+  require_approval: true
+  allowed_branches:
+    - main
+    - develop
+  blocked_operations:
+    - delete
+    - force_push
+  max_changes_per_run: 50
+  rollback_on_failure: true
+
